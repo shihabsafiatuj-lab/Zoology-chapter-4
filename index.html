@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>জীববিজ্ঞান ২য় পত্র — অধ্যায় ৪ (রক্ত ও সঞ্চালন) অনলাইন পরীক্ষা</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-soft: #ccfbf1;
+      --option-hover: #f0fdfa;
+    }
+
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.18);
+      --option-hover: rgba(20, 184, 166, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      margin: 0;
+      padding: 0;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .theme-muted {
+      color: var(--text-muted);
+    }
+
+    .fast-btn {
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .fast-btn:active {
+      transform: scale(0.97);
+    }
+
+    .option-btn {
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: all 0.12s ease;
+    }
+
+    .option-btn:hover {
+      background-color: var(--option-hover);
+      border-color: var(--accent);
+    }
+
+    .option-btn.selected {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .option-btn.selected .opt-badge {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .opt-badge {
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.12s ease;
+    }
+
+    /* Custom Toast Notification */
+    #toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      max-width: 90vw;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 theme-card shadow-sm backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-xl shadow">
+          🧬
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">জীববিজ্ঞান ২য় পত্র — অধ্যায় ৪</h1>
+          <p class="text-xs theme-muted">রক্ত ও সঞ্চালন • বহুনির্বাচনি মূল্যায়ন (৩০ নম্বর)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Active Roll Pill (shown after login) -->
+        <span id="header-roll-badge" class="hidden px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600/15 text-teal-600 dark:text-teal-300 border border-teal-500/30">
+          রোল: <span id="header-roll-text">-----</span>
+        </span>
+
+        <!-- Timer Pill (shown during exam) -->
+        <div id="header-timer-box" class="hidden px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition-colors duration-200">
+          <span>⏱️</span>
+          <span id="timer-display">৩০:০০</span>
+        </div>
+
+        <!-- Day / Night Mode Toggle -->
+        <button id="theme-toggle-btn" type="button" class="fast-btn px-3.5 py-2 rounded-xl theme-subtle text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm hover:border-teal-500">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Night Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Progress Bar (shown only during active exam) -->
+    <div id="exam-progress-bar-wrap" class="hidden border-t border-slate-200/60 dark:border-slate-700/60 px-4 py-2 theme-subtle">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-4 text-xs sm:text-sm">
+        <span class="font-semibold">উত্তর দেওয়া হয়েছে: <span id="answered-count" class="text-teal-600 dark:text-teal-400 font-bold">০</span> / ৩০</span>
+        <div class="flex-1 max-w-md h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="progress-fill" class="h-full bg-teal-600 transition-all duration-150 rounded-full" style="width: 0%;"></div>
+        </div>
+        <button type="button" id="top-submit-btn" class="fast-btn px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs">
+          সাবমিট করুন
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- SCREEN 1: LOGIN / ROLL VERIFICATION -->
+    <section id="login-screen" class="max-w-md mx-auto mt-4 sm:mt-10">
+      <div class="theme-card rounded-2xl p-6 sm:p-8 shadow-lg">
+        <div class="text-center mb-6">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-teal-600/15 text-teal-600 dark:text-teal-400 text-3xl mb-3">
+            📋
+          </div>
+          <h2 class="text-2xl font-bold">পরীক্ষার্থী প্রবেশদ্বার</h2>
+          <p class="text-sm theme-muted mt-1">পরীক্ষা শুরু করতে তোমার নাম ও ৫ অঙ্কের নির্ধারিত রোল নম্বর দাও</p>
+        </div>
+
+        <form id="login-form" class="space-y-4" novalidate>
+          <div>
+            <label for="student-name" class="block text-sm font-semibold mb-1.5">পরীক্ষার্থীর নাম</label>
+            <input
+              id="student-name"
+              type="text"
+              placeholder="তোমার পূর্ণ নাম লেখো"
+              class="w-full px-4 py-3 rounded-xl theme-subtle focus:outline-none focus:ring-2 focus:ring-teal-500 text-base"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="student-roll" class="block text-sm font-semibold mb-1.5">৫ অঙ্কের রোল নম্বর</label>
+            <input
+              id="student-roll"
+              type="text"
+              inputmode="numeric"
+              maxlength="5"
+              placeholder="৫ সংখ্যার রোল নম্বর দাও"
+              class="w-full px-4 py-3 rounded-xl theme-subtle focus:outline-none focus:ring-2 focus:ring-teal-500 text-lg font-bold tracking-widest"
+              required
+            />
+          </div>
+
+          <!-- Error Alert Box -->
+          <div id="login-error" class="hidden p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-600 dark:text-rose-300 text-sm font-semibold"></div>
+
+          <div class="p-3.5 rounded-xl theme-subtle text-xs theme-muted space-y-1">
+            <p class="font-semibold text-teal-600 dark:text-teal-400">গুরুত্বপূর্ণ নির্দেশাবলি:</p>
+            <p>• মোট প্রশ্ন: ৩০টি (পূর্ণমান: ৩০, সময়: ৩০ মিনিট)।</p>
+            <p>• নির্ধারিত ৩০ মিনিট সময় শেষ হওয়া মাত্রই উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা হয়ে যাবে।</p>
+            <p>• একটি রোল নম্বর দিয়ে শুধুমাত্র <strong>একবারই</strong> পরীক্ষা দেওয়া যাবে।</p>
+            <p>• একবার পরীক্ষা সম্পন্ন হলে পরবর্তীতে উক্ত রোল দিয়ে প্রবেশ করলে পূর্বের ফলাফল ও সমাধান পত্র দেখাবে।</p>
+          </div>
+
+          <button
+            id="start-exam-btn"
+            type="submit"
+            class="fast-btn w-full py-3.5 px-6 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow-md flex items-center justify-center gap-2"
+          >
+            <span id="start-btn-text">পরীক্ষা শুরু করুন</span>
+            <span>➔</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE EXAM (ALL 30 QUESTIONS AT ONCE) -->
+    <section id="exam-screen" class="hidden space-y-6">
+      <div class="theme-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div>
+          <p class="text-xs theme-muted">পরীক্ষার্থী</p>
+          <p class="font-bold text-base sm:text-lg"><span id="exam-student-name">শিক্ষার্থী</span> <span class="text-sm font-normal theme-muted">(রোল: <span id="exam-student-roll"></span>)</span></p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs theme-muted">বিষয় ও অধ্যায়</p>
+          <p class="font-semibold text-sm sm:text-base text-teal-600 dark:text-teal-400">জীববিজ্ঞান ২য় পত্র • অধ্যায় ৪ (রক্ত ও সঞ্চালন)</p>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questions-container" class="space-y-5"></div>
+
+      <!-- Bottom Submit Panel -->
+      <div class="theme-card rounded-2xl p-6 text-center shadow-md space-y-3">
+        <p class="text-sm theme-muted">সবগুলো প্রশ্ন ভালোভাবে যাচাই করে নিচের বাটনে ক্লিক করে উত্তরপত্র জমা দাও। একবার জমা দিলে আর পরিবর্তন করা যাবে না।</p>
+        <button
+          id="bottom-submit-btn"
+          type="button"
+          class="fast-btn w-full sm:w-auto px-10 py-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-lg shadow-lg"
+        >
+          উত্তরপত্র জমা দিন (Submit Exam)
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT & SOLVE SHEET (LOCKED VIEW) -->
+    <section id="result-screen" class="hidden space-y-6">
+      <!-- Previous Attempt Lock Banner -->
+      <div id="locked-notice-banner" class="hidden p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200 flex items-center gap-3">
+        <span class="text-2xl">🔒</span>
+        <div class="text-sm">
+          <p class="font-bold">এই রোল নম্বরটি দিয়ে ইতোপূর্বে পরীক্ষা সম্পন্ন করা হয়েছে!</p>
+          <p>নিয়ম অনুযায়ী একই রোল দিয়ে দ্বিতীয়বার পরীক্ষা দেওয়ার সুযোগ নেই। নিচে তোমার সংরক্ষিত ফলাফল ও সমাধান পত্র দেওয়া হলো।</p>
+        </div>
+      </div>
+
+      <!-- Score Summary Card -->
+      <div class="theme-card rounded-2xl p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 dark:border-slate-700/70 pb-5 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-600/15 text-teal-600 dark:text-teal-300 mb-2">
+              মূল্যায়ন ফলাফল
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold" id="res-student-name">শিক্ষার্থীর নাম</h2>
+            <p class="text-sm theme-muted mt-0.5">রোল নম্বর: <strong id="res-student-roll" class="text-teal-600 dark:text-teal-400">-----</strong> • জমা দেওয়ার সময়: <span id="res-timestamp">-</span></p>
+          </div>
+
+          <!-- Download White Solve Sheet Button -->
+          <div class="flex flex-wrap gap-2.5">
+            <button
+              id="download-solve-btn"
+              type="button"
+              class="fast-btn px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-md flex items-center gap-2"
+            >
+              <span>📥</span>
+              <span>সলভ শিট ডাউনলোড করুন (White)</span>
+            </button>
+            <button
+              id="print-solve-btn"
+              type="button"
+              class="fast-btn px-4 py-3.5 rounded-xl theme-subtle hover:border-teal-500 font-bold text-sm flex items-center gap-2"
+            >
+              <span>🖨️</span>
+              <span>প্রিন্ট / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Stat Boxes -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="p-4 rounded-2xl bg-teal-600/10 border border-teal-500/30 text-center">
+            <p class="text-xs sm:text-sm theme-muted font-semibold">প্রাপ্ত নম্বর</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-teal-600 dark:text-teal-400 mt-1"><span id="res-score">০</span> / ৩০</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-600/10 border border-emerald-500/30 text-center">
+            <p class="text-xs sm:text-sm theme-muted font-semibold">সঠিক উত্তর</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" id="res-correct">০</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-600/10 border border-rose-500/30 text-center">
+            <p class="text-xs sm:text-sm theme-muted font-semibold">ভুল উত্তর</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1" id="res-wrong">০</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-500/10 border border-slate-500/30 text-center">
+            <p class="text-xs sm:text-sm theme-muted font-semibold">উত্তর দেয়নি</p>
+            <p class="text-2xl sm:text-3xl font-extrabold mt-1" id="res-skipped">০</p>
+          </div>
+        </div>
+
+        <div id="formspree-status" class="mt-4 text-xs theme-muted flex items-center gap-1.5">
+          <span>✅</span>
+          <span>ফলাফল সার্ভারে সংরক্ষিত হয়েছে।</span>
+        </div>
+      </div>
+
+      <!-- Full Answer Review Section -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold px-1">বিস্তারিত উত্তরপত্র ও সমাধান (১ - ৩০)</h3>
+        <div id="review-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal Confirmation (No browser confirm()) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="theme-card rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-xl font-bold">উত্তরপত্র জমা নিশ্চিত করুন</h3>
+      <p id="confirm-modal-text" class="text-sm theme-muted">তুমি কি নিশ্চিতভাবে পরীক্ষা শেষ করে উত্তরপত্র জমা দিতে চাও?</p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button id="cancel-submit-btn" type="button" class="fast-btn px-4 py-2.5 rounded-xl theme-subtle font-semibold text-sm">
+          ফিরে যান
+        </button>
+        <button id="confirm-submit-btn" type="button" class="fast-btn px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm">
+          হ্যাঁ, জমা দিন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification -->
+  <div id="toast-box" class="theme-card px-4 py-3 rounded-xl shadow-xl border-l-4 border-teal-500 text-sm font-semibold flex items-center gap-2">
+    <span id="toast-icon">ℹ️</span>
+    <span id="toast-message">বার্তা</span>
+  </div>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONFIGURATION & ALLOWED ROLLS (HIDDEN FROM UI)
+    // =========================================================================
+    const ALLOWED_ROLLS = new Set([
+      "48291", "73915", "19406", "85623", "30748",
+      "62194", "94510", "27835", "51369", "80472"
+    ]);
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xbgydyya";
+    const LOCAL_STORAGE_PREFIX = "hsc_bio_ch4_result_v1_";
+    const EXAM_DURATION_SECONDS = 30 * 60; // 30 minutes
+
+    // =========================================================================
+    // 2. INLINE SVG STIMULUS DIAGRAMS (ZERO BROKEN IMAGES)
+    // =========================================================================
+    const STIMULUS_22_23_HTML = `
+      <div class="mb-4 p-4 rounded-xl bg-white text-slate-900 border border-slate-300 shadow-xs">
+        <p class="font-bold text-sm text-teal-800 mb-2">📖 নিচের উদ্দীপকটি পড় এবং ২২ ও ২৩নং প্রশ্নের উত্তর দাও:</p>
+        <div class="flex justify-center">
+          <svg viewBox="0 0 320 220" class="w-full max-w-xs h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Lungs Box -->
+            <rect x="105" y="12" width="110" height="36" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+            <text x="160" y="35" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">ফুসফুস</text>
+
+            <!-- Left Arrow (Heart to Lungs - 'A') -->
+            <path d="M 105 165 C 45 140, 45 55, 100 32" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+            <polygon points="103,31 92,29 96,39" fill="#0f172a"/>
+            <circle cx="48" cy="100" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <text x="48" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">A</text>
+
+            <!-- Right Arrow (Lungs to Heart) -->
+            <path d="M 215 32 C 275 55, 275 140, 218 165" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+            <polygon points="215,166 226,167 222,158" fill="#0f172a"/>
+
+            <!-- 4-Chamber Heart Box -->
+            <rect x="105" y="140" width="110" height="64" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+            <line x1="160" y1="140" x2="160" y2="204" stroke="#0f172a" stroke-width="2"/>
+            <line x1="105" y1="172" x2="215" y2="172" stroke="#0f172a" stroke-width="2"/>
+            <text x="132" y="162" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">RA</text>
+            <text x="187" y="194" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">LV</text>
+          </svg>
+        </div>
+      </div>
+    `;
+
+    const STIMULUS_24_25_HTML = `
+      <div class="mb-4 p-4 rounded-xl bg-white text-slate-900 border border-slate-300 shadow-xs">
+        <p class="font-bold text-sm text-teal-800 mb-2">📖 নিচের চিত্রটি লক্ষ করো এবং ২৪ ও ২৫নং প্রশ্নের উত্তর দাও:</p>
+        <div class="flex justify-center">
+          <svg viewBox="0 0 320 205" class="w-full max-w-xs h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Stylized Human Heart Diagram -->
+            <!-- Superior Vena Cava -->
+            <path d="M 112 35 L 112 72 L 128 72 L 128 35 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Aortic Arch -->
+            <path d="M 132 78 C 132 32, 178 32, 178 75 L 162 75 C 162 50, 146 50, 146 78 Z" fill="#fee2e2" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Aortic Branches -->
+            <line x1="142" y1="43" x2="142" y2="26" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="154" y1="40" x2="154" y2="24" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="166" y1="44" x2="166" y2="27" stroke="#0f172a" stroke-width="2.5"/>
+            <!-- Pulmonary Artery -->
+            <path d="M 145 88 C 145 66, 188 64, 195 72 L 192 84 C 180 78, 160 80, 160 92 Z" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Main Heart Body -->
+            <path d="M 105 78 C 82 95, 88 155, 148 185 C 195 162, 208 110, 185 84 C 165 72, 125 70, 105 78 Z" fill="#fecdd3" stroke="#0f172a" stroke-width="2"/>
+            <!-- Coronary Vessels -->
+            <path d="M 135 95 C 142 125, 140 150, 148 178" fill="none" stroke="#be123c" stroke-width="1.8"/>
+            <path d="M 140 120 L 168 138" fill="none" stroke="#be123c" stroke-width="1.5"/>
+            <!-- Pulmonary Veins (Right side of diagram / Left Atrium) -->
+            <line x1="188" y1="95" x2="212" y2="91" stroke="#0f172a" stroke-width="3"/>
+            <line x1="191" y1="106" x2="214" y2="104" stroke="#0f172a" stroke-width="3"/>
+            <!-- Left side pulmonary veins -->
+            <line x1="94" y1="95" x2="74" y2="91" stroke="#0f172a" stroke-width="3"/>
+            <line x1="92" y1="106" x2="72" y2="104" stroke="#0f172a" stroke-width="3"/>
+
+            <!-- Pointer X (Aortic Arch / Baroreceptor) -->
+            <line x1="175" y1="52" x2="232" y2="52" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <circle cx="175" cy="52" r="3" fill="#dc2626"/>
+            <text x="240" y="57" font-size="16" font-weight="bold" fill="#0f172a">X</text>
+
+            <!-- Pointer Y (Pulmonary Veins) -->
+            <line x1="212" y1="98" x2="232" y2="112" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="240" y="118" font-size="16" font-weight="bold" fill="#0f172a">Y</text>
+          </svg>
+        </div>
+      </div>
+    `;
+
+    // =========================================================================
+    // 3. EXACT 30 QUESTIONS DATA (WITH Q16 = ঘ & Q25 = ক AS REQUESTED)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        q: "রক্তরসে জৈব পদার্থের পরিমাণ—",
+        options: { ক: "০.৯ - ১.০%", খ: "৭-৯%", গ: "৮-১০%", ঘ: "৯০-৯২%" },
+        ans: "খ"
+      },
+      {
+        id: 2,
+        q: "রক্তে লোহিত রক্ত কণিকার আয়তন পরিমাপের শতকরা হিসাবকে কী বলে?",
+        options: { ক: "হিমোস্ট্যাসিস", খ: "হিমাটোপয়েসিস", গ: "হোমিওস্ট্যাসিস", ঘ: "হেমাটোক্রিট" },
+        ans: "ঘ"
+      },
+      {
+        id: 3,
+        q: "O₂ ও CO₂ পরিবহণে নিচের কোনটি জড়িত?",
+        options: { ক: "লিউকোসাইট", খ: "এরিথ্রোসাইট", গ: "লিম্ফোসাইট", ঘ: "মনোসাইট" },
+        ans: "খ"
+      },
+      {
+        id: 4,
+        q: "রক্তনালিতে রক্ত সচল রাখে কোনটি?",
+        options: { ক: "ফাইব্রিন", খ: "হেপারিন", গ: "হিস্টামিন", ঘ: "সিরাম" },
+        ans: "খ"
+      },
+      {
+        id: 5,
+        q: "টনসিল লসিকা গ্রন্থি কোনটি?",
+        options: { ক: "থাইমাস", খ: "লিম্ফনোড", গ: "অ্যাডেনয়েড", ঘ: "প্লীহা" },
+        ans: "গ"
+      },
+      {
+        id: 6,
+        q: "ফ্যাগোসাইটোসিস পদ্ধতিতে জীবাণু ভক্ষণ করে—",
+        roman: ["i. শ্বেত রক্তকণিকা", "ii. লোহিত রক্তকণিকা", "iii. অণুচক্রিকা"],
+        subq: "নিচের কোনটি সঠিক?",
+        options: { ক: "i ও ii", খ: "i ও iii", গ: "ii ও iii", ঘ: "i, ii ও iii" },
+        ans: "খ"
+      },
+      {
+        id: 7,
+        q: "মানুষের হৃদপেশি হলো—",
+        roman: ["i. অনৈচ্ছিক", "ii. শাখাযুক্ত", "iii. ইন্টারক্যালেটেড ডিস্কযুক্ত"],
+        subq: "নিচের কোনটি সঠিক?",
+        options: { ক: "i ও ii", খ: "i ও iii", গ: "ii ও iii", ঘ: "i, ii ও iii" },
+        ans: "ঘ"
+      },
+      {
+        id: 8,
+        q: "লসিকার কাজ হলো—",
+        roman: [
+          "i. অন্ত্র থেকে চর্বিতে দ্রবণীয় ভিটামিন শোষণ করা",
+          "ii. দেহের রোগ প্রতিরোধে সাহায্য করা",
+          "iii. কোষ হতে বিপাকীয় বর্জ্য রক্তে নিয়ে আসে"
+        ],
+        subq: "নিচের কোনটি সঠিক?",
+        options: { ক: "i ও ii", খ: "i ও iii", গ: "ii ও iii", ঘ: "i, ii ও iii" },
+        ans: "ঘ"
+      },
+      {
+        id: 9,
+        q: "ইওসিনোফিলের ক্ষেত্রে নিচের কোনটি সঠিক?",
+        options: { ক: "বর্ণ নিরপেক্ষ", খ: "অম্লধর্মী", গ: "হিস্টামিন নিঃসরণ করে", ঘ: "সংখ্যায় সবচেয়ে কম" },
+        ans: "খ"
+      },
+      {
+        id: 10,
+        q: "মানবদেহের কোনটি সেরোটোনিন নামক রাসায়নিক পদার্থ ক্ষরণ করে?",
+        options: { ক: "লোহিত কণিকা", খ: "লিম্ফোসাইট", গ: "অণুচক্রিকা", ঘ: "মনোসাইট" },
+        ans: "গ"
+      },
+      {
+        id: 11,
+        q: "অণুচক্রিকার কাজ কোনটি?",
+        options: {
+          ক: "অ্যান্টিবডি উৎপন্ন করা",
+          খ: "অম্ল ও ক্ষারের সমতা রক্ষা",
+          গ: "হিস্টামিন নিঃসৃত করে",
+          ঘ: "রক্ত জমাটে সহায়তা করে"
+        },
+        ans: "ঘ"
+      },
+      {
+        id: 12,
+        q: "নিউক্লিয়াস বিহীন কোষ হলো—",
+        options: { ক: "হৃদকোষ", খ: "স্নায়ুকোষ", গ: "শ্বেত রক্ত কণিকা", ঘ: "লোহিত রক্ত কণিকা" },
+        ans: "ঘ"
+      },
+      {
+        id: 13,
+        q: "কোন এনজাইম ব্যাকটেরিয়া ধ্বংস করে?",
+        options: { ক: "লাইসোজাইম", খ: "টায়ালিন", গ: "মল্টেজ", ঘ: "পেপসিন" },
+        ans: "ক"
+      },
+      {
+        id: 14,
+        q: "নিচের কোনটি অদানাদার শ্বেত রক্তকণিকা?",
+        options: { ক: "ইওসিনোফিল", খ: "মনোসাইট", গ: "বেসোফিল", ঘ: "নিউট্রোফিল" },
+        ans: "খ"
+      },
+      {
+        id: 15,
+        q: "হিমোস্ট্যাটিক প্লাগ গঠন করে কোনটি?",
+        options: { ক: "এরিথ্রোসাইট", খ: "লিম্ফোসাইট", গ: "মনোসাইট", ঘ: "থ্রম্বোসাইট" },
+        ans: "ঘ"
+      },
+      {
+        id: 16,
+        q: "কোন উপাদানটি লসিকায় অনুপস্থিত?",
+        options: { ক: "ক্রিয়েটিন", খ: "অ্যান্টিবডি", গ: "অণুচক্রিকা", ঘ: "লিম্ফোসাইট" },
+        ans: "ঘ"
+      },
+      {
+        id: 17,
+        q: "হৃৎপিণ্ডের আবরণের নাম কি?",
+        options: { ক: "পেরিটোনিয়াম", খ: "ক্যাপস্যুল", গ: "প্লুরা", ঘ: "পেরিকার্ডিয়াম" },
+        ans: "ঘ"
+      },
+      {
+        id: 18,
+        q: "নিচের কোন উপাদানটি রক্তনালির সংকোচন ও রক্তক্ষরণ কমাতে সহায়তা করে?",
+        options: { ক: "হেপারিন", খ: "হিস্টামিন", গ: "থ্রম্বোপ্লাস্টিন", ঘ: "সেরোটোনিন" },
+        ans: "ঘ"
+      },
+      {
+        id: 19,
+        q: "রক্ততঞ্চনকারী নিচের কোন ফ্যাক্টরটির নাম ক্রিসমাস ফ্যাক্টর?",
+        options: { ক: "ফ্যাক্টর I", খ: "ফ্যাক্টর IV", গ: "ফ্যাক্টর IX", ঘ: "ফ্যাক্টর XIII" },
+        ans: "গ"
+      },
+      {
+        id: 20,
+        q: "হৃদপেশীতে রক্ত সঞ্চালন হ্রাস পেলে বুকের মাঝখানে যে ব্যথা অনুভূত হয়, তাকে—?",
+        options: {
+          ক: "অ্যারিথমিনা",
+          খ: "করোনারি থ্রম্বোসিস",
+          গ: "মায়োকার্ডিয়াল ইনফার্কশন",
+          ঘ: "অ্যানজাইনা পেকটোরিস"
+        },
+        ans: "ঘ"
+      },
+      {
+        id: 21,
+        q: "অ্যাথেরোমেটাস প্ল্যাক (Plaque) এর আধিক্যের প্রভাবে কোনটি হয়?",
+        options: {
+          ক: "রক্ত প্রবাহ দ্রুততর হয়",
+          খ: "রক্ত প্রবাহ কমে যায়",
+          গ: "ধমনী পথ সংকীর্ণ হয়",
+          ঘ: "মস্তিষ্কে রক্তক্ষরণ হয়"
+        },
+        ans: "গ"
+      },
+      {
+        id: 22,
+        stimulus: STIMULUS_22_23_HTML,
+        q: "'A' চিহ্নিত রক্তবাহিকার নাম হলো—",
+        options: {
+          ক: "সুপিরিয়র ভ্যানাক্যাভা",
+          খ: "ইনফিরিয়র ভ্যানাক্যাভা",
+          গ: "অ্যাওর্টা",
+          ঘ: "পালমোনারি ধমনি"
+        },
+        ans: "ঘ"
+      },
+      {
+        id: 23,
+        q: "উদ্দীপকে উল্লিখিত সংবহনটির ধরন হলো-",
+        options: { ক: "সিস্টেমিক", খ: "পালমোনারি", গ: "পোর্টাল", ঘ: "করোনারি" },
+        ans: "খ"
+      },
+      {
+        id: 24,
+        stimulus: STIMULUS_24_25_HTML,
+        q: "উদ্দীপকের 'Y' এর সংখ্যা হলো-",
+        options: { ক: "২টি", খ: "৪টি", গ: "৬টি", ঘ: "৮টি" },
+        ans: "খ"
+      },
+      {
+        id: 25,
+        q: "উদ্দীপকে 'X' এর জন্য প্রযোজ্য হলো-",
+        roman: [
+          "i. উদ্দীপনা ভেগাস স্নায়ুর মাধ্যমে পরিবাহিত হয়",
+          "ii. হৃৎস্পন্দ উচ্চ গতিসম্পন্ন",
+          "iii. হাইপোথ্যালামাস এ বার্তা প্রেরণ করে"
+        ],
+        subq: "নিচের কোনটি সঠিক?",
+        options: { ক: "i ও ii", খ: "i ও iii", গ: "ii ও iii", ঘ: "i, ii ও iii" },
+        ans: "ক"
+      },
+      {
+        id: 26,
+        q: "কোন কপাটিকা ডান অ্যাট্রিয়াম থেকে ইনফিরিয়র ভেনাক্যাভাতে রক্ত প্রবাহে বাধা দেয়?",
+        
+        options: { ক: "দ্বিপত্রী", খ: "ত্রিপত্রী", গ: "থিবেসিয়ান", ঘ: "ইউস্টেশিয়ান" },
+        ans: "ঘ"
+      },
+      {
+        id: 27,
+        q: "অক্সিজেন সমৃদ্ধ রক্ত ফুসফুস থেকে কোন প্রকোষ্ঠে পৌঁছায়?",
+         
+        options: { ক: "বাম অলিন্দ", খ: "ডান অলিন্দ", গ: "বাম নিলয়", ঘ: "ডান নিলয়" },
+        ans: "ক"
+      },
+      {
+        id: 28,
+        q: "SA এর ব্যাস কত?",
+         
+        options: { ক: "১০–১৫ মিমি।", খ: "৩ মিমি।", গ: "৫ মিমি।", ঘ: "১ মিমি।" },
+        ans: "খ"
+      },
+      {
+        id: 29,
+        q: "ব্যারোরিসেপ্টর কী?",
+        
+        options: {
+          ক: "স্বয়ংক্রিয় স্নায়ু প্রান্ত",
+          খ: "সংবেদী স্নায়ু প্রান্ত",
+          গ: "জাক্সটা-গ্লোমেরুলার কোষ",
+          ঘ: "প্যারাসিমপ্যাথেটিক স্নায়ু"
+        },
+        ans: "খ"
+      },
+      {
+        id: 30,
+        q: "মানুষের রক্তচাপ পরিমাপ করা হয় যে যন্ত্রের মাধ্যমে-",
+        
+        options: { ক: "গ্লুকোমিটার", খ: "ফ্লোমিটার", গ: "স্ফিগমোম্যানোমিটার", ঘ: "কোনটিই নয়" },
+        ans: "গ"
+      }
+    ];
+
+    // =========================================================================
+    // 4. FIREBASE CLOUD PERSISTENCE SETUP (CROSS-BROWSER & CROSS-DEVICE)
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let firebaseReady = false;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          firebaseReady = true;
+        }
+      } catch (err) {
+        console.warn("Cloud sync fallback active:", err);
+        firebaseReady = false;
+      }
+    }
+    const firebaseInitPromise = initFirebase();
+
+    async function fetchSavedResultByRoll(roll) {
+      // 1. Check cloud Firestore first for cross-browser / cross-device sync
+      try {
+        await firebaseInitPromise;
+        if (firebaseReady && db && auth?.currentUser) {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "hsc_bio_exam_results", roll);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            const data = snap.data();
+            try {
+              localStorage.setItem(LOCAL_STORAGE_PREFIX + roll, JSON.stringify(data));
+            } catch (_) {}
+            return data;
+          }
+        }
+      } catch (err) {
+        console.warn("Firestore read fallback:", err);
+      }
+
+      // 2. Check localStorage fallback
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_PREFIX + roll);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+
+      return null;
+    }
+
+    async function saveResultToCloudAndLocal(roll, payload) {
+      // Save immediately to localStorage
+      try {
+        localStorage.setItem(LOCAL_STORAGE_PREFIX + roll, JSON.stringify(payload));
+      } catch (_) {}
+
+      // Save to Firestore public artifact path so any browser/device sees the lock
+      try {
+        await firebaseInitPromise;
+        if (firebaseReady && db && auth?.currentUser) {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "hsc_bio_exam_results", roll);
+          await setDoc(docRef, payload);
+        }
+      } catch (err) {
+        console.warn("Firestore write warning:", err);
+      }
+    }
+
+    // =========================================================================
+    // 5. STATE & HELPERS
+    // =========================================================================
+    let currentRoll = "";
+    let currentName = "";
+    let userAnswers = {}; // { 1: "খ", 2: "ঘ", ... }
+    let timerInterval = null;
+    let remainingSeconds = EXAM_DURATION_SECONDS;
+    let isSubmitting = false;
+    let latestResultData = null;
+
+    const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toBnNum(num) {
+      return String(num).replace(/\d/g, d => bnDigits[Number(d)]);
+    }
+
+    function showToast(msg, icon = "ℹ️") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+    }
+
+    // =========================================================================
+    // 6. DAY MODE / NIGHT MODE TOGGLE
+    // =========================================================================
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add("dark");
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Day Mode";
+      } else {
+        document.documentElement.classList.remove("dark");
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Night Mode";
+      }
+      try {
+        localStorage.setItem("hsc_bio_theme", isDark ? "dark" : "light");
+      } catch (_) {}
+    }
+
+    // Initialize theme
+    (() => {
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem("hsc_bio_theme") || "light";
+      } catch (_) {}
+      applyTheme(savedTheme === "dark");
+    })();
+
+    themeToggleBtn.addEventListener("click", () => {
+      const isCurrentlyDark = document.documentElement.classList.contains("dark");
+      applyTheme(!isCurrentlyDark);
+    });
+
+    // =========================================================================
+    // 7. LOGIN & ROLL VERIFICATION
+    // =========================================================================
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const startExamBtn = document.getElementById("start-exam-btn");
+    const startBtnText = document.getElementById("start-btn-text");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.add("hidden");
+
+      const rawName = document.getElementById("student-name").value.trim();
+      const rawRoll = document.getElementById("student-roll").value.trim();
+
+      if (!rawName) {
+        loginError.textContent = "অনুগ্রহ করে তোমার নাম লেখো।";
+        loginError.classList.remove("hidden");
+        return;
+      }
+
+      if (!/^\d{5}$/.test(rawRoll) || !ALLOWED_ROLLS.has(rawRoll)) {
+        loginError.textContent = "দুঃখিত! প্রদত্ত রোল নম্বরটি অনুমোদিত নয়। সঠিক ৫ অঙ্কের রোল দাও।";
+        loginError.classList.remove("hidden");
+        return;
+      }
+
+      // Disable button briefly while checking cloud & local storage
+      startExamBtn.disabled = true;
+      startBtnText.textContent = "যাচাই করা হচ্ছে...";
+
+      try {
+        const existingResult = await fetchSavedResultByRoll(rawRoll);
+
+        currentRoll = rawRoll;
+        currentName = existingResult?.studentName || rawName;
+
+        document.getElementById("header-roll-text").textContent = currentRoll;
+        document.getElementById("header-roll-badge").classList.remove("hidden");
+
+        if (existingResult) {
+          // Roll already used -> Lock exam & show previous saved result immediately
+          showResultScreen(existingResult, true);
+        } else {
+          // Fresh roll -> Start exam
+          startExam();
+        }
+      } finally {
+        startExamBtn.disabled = false;
+        startBtnText.textContent = "পরীক্ষা শুরু করুন";
+      }
+    });
+
+    // =========================================================================
+    // 8. RENDER ALL 30 QUESTIONS & HANDLE INSTANT OPTION SELECTION
+    // =========================================================================
+    function renderAllQuestions() {
+      const container = document.getElementById("questions-container");
+      const htmlParts = QUESTIONS.map((item) => {
+        const stimulusHtml = item.stimulus ? item.stimulus : "";
+        const romanHtml = item.roman
+          ? `<div class="my-2.5 pl-3 space-y-1 text-sm sm:text-base font-medium">
+              ${item.roman.map(r => `<p>${r}</p>`).join("")}
+             </div>
+             <p class="font-semibold text-sm sm:text-base mb-2.5">${item.subq}</p>`
+          : "";
+        const tagHtml = item.tag
+          ? `<span class="inline-block ml-2 text-xs font-semibold text-teal-600 dark:text-teal-400">${item.tag}</span>`
+          : "";
+
+        const optionsHtml = Object.entries(item.options).map(([key, val]) => `
+          <button
+            type="button"
+            data-qid="${item.id}"
+            data-opt="${key}"
+            class="option-btn w-full text-left px-3.5 py-3 rounded-xl flex items-center gap-3 text-sm sm:text-base font-medium"
+          >
+            <span class="opt-badge w-7 h-7 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold shrink-0">
+              ${key}
+            </span>
+            <span>${val}</span>
+          </button>
+        `).join("");
+
+        return `
+          <article class="theme-card rounded-2xl p-5 sm:p-6 shadow-xs" id="q-card-${item.id}">
+            ${stimulusHtml}
+            <div class="flex items-start gap-2.5 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-teal-600/15 text-teal-700 dark:text-teal-300 font-bold text-sm shrink-0">
+                ${toBnNum(item.id)}।
+              </span>
+              <h3 class="text-base sm:text-lg font-bold leading-snug">
+                ${item.q}${tagHtml}
+              </h3>
+            </div>
+            ${romanHtml}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+              ${optionsHtml}
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = htmlParts.join("");
+
+      // Event delegation for ultra-fast option clicks
+      container.addEventListener("click", (e) => {
+        const btn = e.target.closest(".option-btn");
+        if (!btn) return;
+        const qid = Number(btn.dataset.qid);
+        const opt = btn.dataset.opt;
+
+        userAnswers[qid] = opt;
+
+        // Update visual state for this question only
+        const card = document.getElementById(`q-card-${qid}`);
+        card.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+
+        updateProgressUI();
+      });
+    }
+
+    function updateProgressUI() {
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById("answered-count").textContent = toBnNum(answeredCount);
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function startExam() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      document.getElementById("exam-progress-bar-wrap").classList.remove("hidden");
+      document.getElementById("header-timer-box").classList.remove("hidden");
+
+      document.getElementById("exam-student-name").textContent = currentName;
+      document.getElementById("exam-student-roll").textContent = currentRoll;
+
+      renderAllQuestions();
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Start 25-minute countdown timer
+      remainingSeconds = EXAM_DURATION_SECONDS;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          showToast("সময় শেষ! উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা হচ্ছে...", "⏱️");
+          finalizeAndSubmitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const secs = Math.max(0, remainingSeconds) % 60;
+      const formatted = `${toBnNum(String(mins).padStart(2, "0"))}:${toBnNum(String(secs).padStart(2, "0"))}`;
+      document.getElementById("timer-display").textContent = formatted;
+
+      const timerBox = document.getElementById("header-timer-box");
+      if (remainingSeconds <= 5 * 60) {
+        timerBox.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600/20 text-rose-600 dark:text-rose-400 border border-rose-500/50 flex items-center gap-1.5 animate-pulse";
+      } else {
+        timerBox.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1.5";
+      }
+    }
+
+    // =========================================================================
+    // 9. SUBMISSION & FORMSPREE INTEGRATION
+    // =========================================================================
+    const confirmModal = document.getElementById("confirm-modal");
+
+    function openSubmitConfirmation() {
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = QUESTIONS.length - answered;
+      const msg = unanswered > 0
+        ? `তুমি ৩০টি প্রশ্নের মধ্যে ${toBnNum(answered)}টির উত্তর দিয়েছো (${toBnNum(unanswered)}টি বাকি আছে)। তুমি কি নিশ্চিতভাবে উত্তরপত্র জমা দিতে চাও?`
+        : `তুমি সবগুলো (${toBnNum(answered)}টি) প্রশ্নের উত্তর দিয়েছো। তুমি কি নিশ্চিতভাবে উত্তরপত্র জমা দিতে চাও?`;
+      document.getElementById("confirm-modal-text").textContent = msg;
+      confirmModal.classList.remove("hidden");
+    }
+
+    document.getElementById("top-submit-btn").addEventListener("click", openSubmitConfirmation);
+    document.getElementById("bottom-submit-btn").addEventListener("click", openSubmitConfirmation);
+    document.getElementById("cancel-submit-btn").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+    });
+    document.getElementById("confirm-submit-btn").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+      finalizeAndSubmitExam(false);
+    });
+
+    async function finalizeAndSubmitExam(isAutoTimeout = false) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      clearInterval(timerInterval);
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+      const detailedLines = [];
+
+      QUESTIONS.forEach((item) => {
+        const chosen = userAnswers[item.id] || null;
+        if (!chosen) {
+          skipped++;
+          detailedLines.push(`Q${item.id}: Skipped | Correct: ${item.ans}) ${item.options[item.ans]}`);
+        } else if (chosen === item.ans) {
+          correct++;
+          detailedLines.push(`Q${item.id}: Correct (${chosen}) ${item.options[chosen]}`);
+        } else {
+          wrong++;
+          detailedLines.push(`Q${item.id}: Wrong (Chosen: ${chosen}) ${item.options[chosen]} | Correct: ${item.ans}) ${item.options[item.ans]}`);
+        }
+      });
+
+      const elapsedSec = EXAM_DURATION_SECONDS - Math.max(0, remainingSeconds);
+      const elapsedMin = Math.floor(elapsedSec / 60);
+      const elapsedRemSec = elapsedSec % 60;
+      const timeTakenStr = `${elapsedMin}m ${elapsedRemSec}s`;
+      const submissionType = isAutoTimeout ? "Auto Timeout (30:00)" : "Manual Submit";
+
+      const now = new Date();
+      const timestampStr = now.toLocaleString("bn-BD", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const resultPayload = {
+        roll: currentRoll,
+        studentName: currentName,
+        score: correct,
+        total: QUESTIONS.length,
+        correct,
+        wrong,
+        skipped,
+        timeTaken: timeTakenStr,
+        submissionType,
+        timestamp: timestampStr,
+        answers: { ...userAnswers }
+      };
+
+      // Save permanently so this roll can never retake on any browser/device
+      await saveResultToCloudAndLocal(currentRoll, resultPayload);
+
+      // Send full report to Formspree
+      sendToFormspree(resultPayload, detailedLines.join("\n"));
+
+      showResultScreen(resultPayload, false);
+    }
+
+    async function sendToFormspree(payload, detailedBreakdown) {
+      const statusEl = document.getElementById("formspree-status");
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `Biology Exam Roll ${payload.roll} - ${payload.studentName} (${payload.score}/${payload.total})`,
+            Roll_Number: payload.roll,
+            Student_Name: payload.studentName,
+            Total_Score: `${payload.score} / ${payload.total}`,
+            Correct_Answers: payload.correct,
+            Wrong_Answers: payload.wrong,
+            Skipped_Questions: payload.skipped,
+            Percentage: `${Math.round((payload.score / payload.total) * 100)}%`,
+            Time_Taken: payload.timeTaken,
+            Submission_Type: payload.submissionType || "Manual Submit",
+            Submitted_At: payload.timestamp,
+            Detailed_Answer_Sheet: detailedBreakdown
+          })
+        });
+
+        if (response.ok) {
+          statusEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✅ রোল ${payload.roll}-এর সম্পূর্ণ ফলাফল ও উত্তরপত্র শিক্ষকের সার্ভারে (Formspree) সফলভাবে পাঠানো হয়েছে।</span>`;
+        }
+      } catch (err) {
+        console.warn("Formspree network notice:", err);
+      }
+    }
+
+    // =========================================================================
+    // 10. RESULT & REVIEW RENDERING
+    // =========================================================================
+    function showResultScreen(resultData, isPreviousAttempt) {
+      latestResultData = resultData;
+
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("exam-progress-bar-wrap").classList.add("hidden");
+      document.getElementById("header-timer-box").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      if (isPreviousAttempt) {
+        document.getElementById("locked-notice-banner").classList.remove("hidden");
+      } else {
+        document.getElementById("locked-notice-banner").classList.add("hidden");
+      }
+
+      document.getElementById("res-student-name").textContent = resultData.studentName;
+      document.getElementById("res-student-roll").textContent = resultData.roll;
+      document.getElementById("res-timestamp").textContent = resultData.timestamp || "-";
+      document.getElementById("res-score").textContent = toBnNum(resultData.score);
+      document.getElementById("res-correct").textContent = toBnNum(resultData.correct);
+      document.getElementById("res-wrong").textContent = toBnNum(resultData.wrong);
+      document.getElementById("res-skipped").textContent = toBnNum(resultData.skipped);
+
+      renderReviewList(resultData.answers || {});
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList(savedAnswers) {
+      const reviewContainer = document.getElementById("review-container");
+      const html = QUESTIONS.map((item) => {
+        const chosen = savedAnswers[item.id] || null;
+        const isCorrect = chosen === item.ans;
+        const isSkipped = !chosen;
+
+        let statusBadge = "";
+        let cardBorder = "";
+        if (isSkipped) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-500/15 text-slate-600 dark:text-slate-300">উত্তর দাওনি</span>`;
+          cardBorder = "border-l-4 border-l-slate-400";
+        } else if (isCorrect) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">✓ সঠিক</span>`;
+          cardBorder = "border-l-4 border-l-emerald-500";
+        } else {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">✕ ভুল</span>`;
+          cardBorder = "border-l-4 border-l-rose-500";
+        }
+
+        const stimulusHtml = item.stimulus ? item.stimulus : "";
+        const romanHtml = item.roman
+          ? `<div class="my-2 pl-3 space-y-0.5 text-sm">${item.roman.map(r => `<p>${r}</p>`).join("")}</div><p class="font-semibold text-sm mb-2">${item.subq}</p>`
+          : "";
+
+        const optionsReviewHtml = Object.entries(item.options).map(([key, val]) => {
+          let optClass = "theme-subtle border";
+          let marker = "";
+          if (key === item.ans) {
+            optClass = "bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold";
+            marker = `<span class="ml-auto text-xs font-bold text-emerald-600 dark:text-emerald-300">✓ সঠিক উত্তর</span>`;
+          } else if (key === chosen && chosen !== item.ans) {
+            optClass = "bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200 font-semibold";
+            marker = `<span class="ml-auto text-xs font-bold text-rose-600 dark:text-rose-300">✕ তোমার উত্তর</span>`;
+          }
+
+          return `
+            <div class="px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 text-sm ${optClass}">
+              <span class="font-bold">${key})</span>
+              <span>${val}</span>
+              ${marker}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="theme-card rounded-2xl p-5 ${cardBorder}">
+            ${stimulusHtml}
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <h4 class="font-bold text-base">${toBnNum(item.id)}। ${item.q}</h4>
+              <div class="shrink-0">${statusBadge}</div>
+            </div>
+            ${romanHtml}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+              ${optionsReviewHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      reviewContainer.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 11. PURE WHITE-BACKGROUND SOLVE SHEET DOWNLOAD & PRINT
+    // =========================================================================
+    function buildWhiteSolveSheetHTML(data) {
+      const savedAnswers = data.answers || {};
+      const questionsMarkup = QUESTIONS.map((item) => {
+        const chosen = savedAnswers[item.id] || null;
+        const stimulusBlock = item.stimulus
+          ? item.stimulus.replace('class="mb-4 p-4 rounded-xl bg-white text-slate-900 border border-slate-300 shadow-xs"', 'style="margin:10px 0;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;"')
+          : "";
+        const romanBlock = item.roman
+          ? `<div style="margin:6px 0 6px 14px;font-size:14px;">${item.roman.map(r => `<div>${r}</div>`).join("")}</div><div style="font-weight:600;font-size:14px;margin-bottom:6px;">${item.subq}</div>`
+          : "";
+
+        const optsHtml = Object.entries(item.options).map(([k, v]) => {
+          const isRight = k === item.ans;
+          const isUserWrong = k === chosen && chosen !== item.ans;
+          let bg = "#ffffff";
+          let border = "#cbd5e1";
+          let color = "#111827";
+          let tag = "";
+
+          if (isRight) {
+            bg = "#dcfce7";
+            border = "#16a34a";
+            color = "#14532d";
+            tag = " [✓ সঠিক উত্তর]";
+          } else if (isUserWrong) {
+            bg = "#fee2e2";
+            border = "#dc2626";
+            color = "#7f1d1d";
+            tag = " [✕ তোমার উত্তর]";
+          }
+
+          return `
+            <div style="padding:7px 11px;border:1.5px solid ${border};background:${bg};color:${color};border-radius:6px;font-size:14px;font-weight:${isRight || isUserWrong ? '700' : '400'};">
+              ${k}) ${v}${tag}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div style="background:#ffffff;border:1px solid #d1d5db;border-radius:10px;padding:14px 16px;margin-bottom:14px;page-break-inside:avoid;">
+            ${stimulusBlock}
+            <div style="font-weight:700;font-size:15.5px;color:#0f172a;margin-bottom:6px;">
+              ${toBnNum(item.id)}। ${item.q} <span style="font-size:12px;color:#0f766e;">${item.tag || ""}</span>
+            </div>
+            ${romanBlock}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+              ${optsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Solve Sheet - Roll ${data.roll}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #ffffff !important;
+      color: #111827 !important;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+    }
+    @media print {
+      body { padding: 10px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="border-bottom:2px solid #0f766e;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1 style="margin:0;font-size:22px;color:#0f766e;">জীববিজ্ঞান ২য় পত্র — অধ্যায় ৪ (রক্ত ও সঞ্চালন)</h1>
+        <p style="margin:4px 0 0;font-size:14px;color:#334155;">পূর্ণাঙ্গ উত্তরপত্র ও সমাধান শিট (Solve Sheet)</p>
+      </div>
+      <button class="no-print" onclick="window.print()" style="background:#0f766e;color:#ffffff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px;">
+        🖨️ প্রিন্ট / PDF সেভ করুন
+      </button>
+    </div>
+
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14.5px;">
+      <div><strong>পরীক্ষার্থীর নাম:</strong> ${data.studentName}</div>
+      <div><strong>রোল নম্বর:</strong> ${data.roll}</div>
+      <div><strong>প্রাপ্ত নম্বর:</strong> ${toBnNum(data.score)} / ৩০</div>
+      <div><strong>সঠিক:</strong> ${toBnNum(data.correct)} | <strong>ভুল:</strong> ${toBnNum(data.wrong)} | <strong>বাকি:</strong> ${toBnNum(data.skipped)}</div>
+    </div>
+
+    ${questionsMarkup}
+
+    <div style="text-align:center;font-size:12px;color:#64748b;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:12px;">
+      Generated Automatically • জীববিজ্ঞান ২য় পত্র অনলাইন মূল্যায়ন সিস্টেম
+    </div>
+  </div>
+</body>
+</html>`;
+    }
+
+    document.getElementById("download-solve-btn").addEventListener("click", () => {
+      if (!latestResultData) return;
+      const htmlContent = buildWhiteSolveSheetHTML(latestResultData);
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Solve_Sheet_Roll_${latestResultData.roll}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("সাদা ব্যাকগ্রাউন্ডের সলভ শিট ডাউনলোড শুরু হয়েছে!", "📥");
+    });
+
+    document.getElementById("print-solve-btn").addEventListener("click", () => {
+      if (!latestResultData) return;
+      const htmlContent = buildWhiteSolveSheetHTML(latestResultData);
+      const printWin = window.open("", "_blank");
+      if (printWin) {
+        printWin.document.open();
+        printWin.document.write(htmlContent);
+        printWin.document.close();
+        setTimeout(() => printWin.print(), 400);
+      } else {
+        showToast("পপ-আপ ব্লক থাকলে ডাউনলোড বাটনটি ব্যবহার করো।", "⚠️");
+      }
+    });
+  </script>
+</body>
+</html>
